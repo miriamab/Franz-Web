@@ -1,0 +1,51 @@
+model Account {
+  id          Int      @id @default(autoincrement())
+  name        String
+  address     String
+  email       String   @unique
+  passwordHash String
+  balance     Float
+  levelId     Int
+  carts       Cart[]
+  orders      Order[]
+}
+
+model Cart {
+  id        Int      @id @default(autoincrement())
+  userId    Int
+  productId Int
+  quantity  Int
+  user      Account  @relation(fields: [userId], references: [id])
+  product   Product   @relation(fields: [productId], references: [id])
+}
+
+model Product {
+  id                Int      @id @default(autoincrement())
+  sellerId         Int
+  originalPrice     Float
+  availableQuantity Int
+  condition        String
+  categoryId      Int
+  images           String[]
+  seller           Account   @relation(fields: [sellerId], references: [id])
+}
+
+model Order {
+  id            Int      @id @default(autoincrement())
+  buyerId      Int
+  date          DateTime @default(now())
+  invoiceNumber String
+  shippingAddress String
+  status        String
+  buyer         Account   @relation(fields: [buyerId], references: [id])
+}
+
+model User {
+  id          Int      @id @default(autoincrement())
+  name        String
+  address     String
+  email       String   @unique
+  passwordHash String
+  balance     Float
+  levelId     Int
+}

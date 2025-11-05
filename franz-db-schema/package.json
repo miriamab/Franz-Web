@@ -1,0 +1,25 @@
+{
+  "name": "franz-db-schema",
+  "version": "1.0.0",
+  "description": "Database schema for the Franz project, including migrations, seeds, and ORM definitions.",
+  "main": "index.js",
+  "scripts": {
+    "migrate": "node migrations/001_create_tables.sql && node migrations/002_add_constraints_indexes.sql",
+    "seed": "node schema/seeds.sql",
+    "test": "jest"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^5.1.0",
+    "pg": "^8.16.3",
+    "prisma": "^3.6.0",
+    "typeorm": "^0.2.41"
+  },
+  "devDependencies": {
+    "jest": "^27.0.6",
+    "ts-jest": "^27.0.6",
+    "typescript": "^4.4.4"
+  },
+  "author": "Your Name",
+  "license": "MIT"
+}
